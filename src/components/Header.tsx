@@ -4,7 +4,7 @@ import {
   useCurrentAccount,
   useSuiClientQuery,
 } from "@mysten/dapp-kit";
-import viteLogo from "/vite.svg";
+import viteLogo from "/logo.png";
 
 // Convert MIST to SUI with maximum 3 decimal places
 function mistToSui(mist: string | number): string {
@@ -45,14 +45,14 @@ export function Header() {
     <header className="w-full border-b border-border bg-background">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <img src={viteLogo} alt="Logo" className="h-8 w-8" />
+        <Link to="/" className="flex items-center gap-1">
+          <img src={viteLogo}alt="Logo" className="h-20 w-20" />
           <span className="text-xl font-bold">Jummah</span>
         </Link>
 
         {/* Navigation Links */}
         <nav className="flex items-center gap-6">
-        
+     
           <Link
             to="/nft-mint"
             className={`text-sm font-medium transition-colors hover:text-primary ${

@@ -1,4 +1,4 @@
-module accra::accra;
+module ccra::ccra;
 
 use sui::coin::{Self, Coin};
 use sui::display;
@@ -32,16 +32,16 @@ public struct MintTracker has key {
 }
 
 // OTW
-public struct ACCRA has drop {}
+public struct CCRA has drop {}
 
-fun init(otw: ACCRA, ctx: &mut TxContext) {
+fun init(otw: CCRA, ctx: &mut TxContext) {
     let keys = vector[b"name".to_string(), b"description".to_string(), b"image_url".to_string()];
 
     let values = vector[
         // The template fields will be replaced by the NFT's properties.
         b" Islam🕋".to_string(),
         b"Islam is a beautiful religion".to_string(),
-        b"Hey, Cortana. 1. Hey, Cortana. Hey, Cortana. Hey, Cortana. https://i.postimg.cc/htFTZGcN/Quran.jpg".to_string(), // Using IPFS for images
+        b" https://i.postimg.cc/htFTZGcN/Quran.jpg".to_string(), // Using IPFS for images
     ];
 
     // Claim the `Publisher` for the package!

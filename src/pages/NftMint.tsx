@@ -50,105 +50,217 @@ export function NftMint() {
     Array.isArray(trackerData.data.content.fields.minted_addresses)
       ? (trackerData.data.content.fields.minted_addresses as string[])
       : [];
+  const theme = {
+    light: "#E7F0FA",
+    mid: "#7BA4D0",
+    dark: "#2E5E99",
+    accent: "#0b1220",
+  };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-2xl mx-auto">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-3xl font-bold text-center">
-              Islam🕋
-            </CardTitle>
-            <CardDescription className="text-center">
-              Mint your exclusive Quran
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* NFT Image */}
-            <div className="flex justify-center">
-              <img
-                src="https://i.postimg.cc/htFTZGcN/Quran.jpg"
-                alt="Sui Ghana 2025 Bootcamp NFT"
-                className="w-60 h-auto rounded-lg object-cover border border-border"
-              />
-            </div>
-
-            {/* Mint Stats */}
-            <div className="grid grid-cols-2 gap-4 p-4 bg-muted rounded-lg">
-              <div className="text-center">
-                <p className="text-sm text-muted-foreground">Minted</p>
-                <p className="text-2xl font-bold">
-                  {isLoading ? "..." : `${mintCount} / ${MINT_LIMIT}`}
-                </p>
-              </div>
-              <div className="text-center">
-                <p className="text-sm text-muted-foreground">Price</p>
-                <p className="text-2xl font-bold">0.1 SUI</p>
-              </div>
-            </div>
-
-            {/* NFT Info */}
-            <div className="space-y-2">
-              <h3 className="font-semibold">About this NFT</h3>
-              <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                <li>
-                  Unique NFT that proves you are a Muslim
-                </li>
-                <li>Limited edition: Only {MINT_LIMIT} NFTs available</li>
-                <li>One NFT per wallet address</li>
-              </ul>
-            </div>
-
-            {/* Mint Button */}
-            <div className="flex justify-center pt-4">
-              <MintButton soldOut={soldOut} />
-            </div>
-
-            {soldOut && (
-              <div className="text-center p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
-                <p className="text-destructive font-semibold">
-                  All NFTs have been minted!
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Thank you to everyone who minted.
-                </p>
-              </div>
-            )}
-
-            {/* Minted Addresses List */}
-            {mintedAddresses.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-border">
-                <h3 className="font-semibold text-lg">
-                  Minted Addresses ({mintedAddresses.length})
-                </h3>
-                <div className="max-h-64 overflow-y-auto space-y-2">
-                  {mintedAddresses.map((address, index) => (
-                    <div
-                      key={`${address}-${index}`}
-                      className="flex items-center gap-2 p-2 bg-muted rounded-md border border-border hover:bg-muted/80 transition-colors"
-                    >
-                      <span className="text-xs font-semibold text-muted-foreground w-8">
-                        #{index + 1}
-                      </span>
-                      <span className="font-mono text-sm break-all flex-1">
-                        {address}
-                      </span>
-                      <button
-                        onClick={() => {
-                          navigator.clipboard.writeText(address);
-                        }}
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
-                        title="Copy address"
-                      >
-                        Copy
-                      </button>
-                    </div>
-                  ))}
+    <div
+      className="min-h-screen flex items-center justify-center"
+      style={{ background: `linear-gradient(180deg, ${theme.light}, #ffffff)` }}
+    >
+      <div className="w-full max-w-5xl p-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Left: Visual / Stats */}
+          <div
+            className="rounded-2xl overflow-hidden shadow-lg"
+            style={{
+              background: `linear-gradient(135deg, ${theme.mid}, ${theme.dark})`,
+            }}
+          >
+            <div
+              className="p-6 flex flex-col h-full justify-between"
+              style={{ minHeight: 420 }}
+            >
+              <div className="flex justify-between items-start">
+                <div>
+                  <h2
+                    className="text-3xl font-extrabold"
+                    style={{ color: "#fff" }}
+                  >
+                    Islam🕋
+                  </h2>
+                  <p
+                    className="mt-2 text-sm"
+                    style={{ color: "rgba(255,255,255,0.9)" }}
+                  >
+                    Mint your exclusive Quran NFT
+                  </p>
+                </div>
+                <div className="text-right">
+                  <div
+                    className="text-xs uppercase"
+                    style={{ color: "rgba(255,255,255,0.8)" }}
+                  >
+                    Price
+                  </div>
+                  <div
+                    className="mt-1 text-2xl font-bold"
+                    style={{ color: "#fff" }}
+                  >
+                    0.1 SUI
+                  </div>
                 </div>
               </div>
-            )}
-          </CardContent>
-        </Card>
+
+              <div className="flex justify-center mt-6">
+                <div
+                  style={{ padding: 8, borderRadius: 14, background: "#fff" }}
+                >
+                  <img
+                    src="https://i.postimg.cc/htFTZGcN/Quran.jpg"
+                    alt="Quran NFT"
+                    className="w-72 h-auto rounded-md object-cover block"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                <div
+                  className="p-3 rounded-md text-center"
+                  style={{ background: "rgba(255,255,255,0.08)" }}
+                >
+                  <div
+                    className="text-xs"
+                    style={{ color: "rgba(255,255,255,0.85)" }}
+                  >
+                    Minted
+                  </div>
+                  <div className="text-xl font-bold" style={{ color: "#fff" }}>
+                    {isLoading ? "..." : `${mintCount}`}
+                  </div>
+                </div>
+                <div
+                  className="p-3 rounded-md text-center"
+                  style={{ background: "rgba(255,255,255,0.08)" }}
+                >
+                  <div
+                    className="text-xs"
+                    style={{ color: "rgba(255,255,255,0.85)" }}
+                  >
+                    Limit
+                  </div>
+                  <div className="text-xl font-bold" style={{ color: "#fff" }}>
+                    {MINT_LIMIT}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Action and Addresses */}
+          <div
+            className="rounded-2xl p-6 shadow-md bg-white"
+            style={{ border: `1px solid ${theme.mid}22` }}
+          >
+            <div className="flex flex-col h-full">
+              <div>
+                <h3
+                  className="text-2xl font-bold"
+                  style={{ color: theme.dark }}
+                >
+                  Mint Quran NFT
+                </h3>
+                <p className="mt-2 text-sm" style={{ color: theme.mid }}>
+                  Limited edition. One per wallet.
+                </p>
+              </div>
+
+              <div className="mt-6">
+                <div className="mb-4">
+                  <div className="text-sm text-muted-foreground">Status</div>
+                  <div
+                    className="text-lg font-semibold"
+                    style={{ color: theme.accent }}
+                  >
+                    {isLoading
+                      ? "Loading..."
+                      : soldOut
+                      ? "Sold Out"
+                      : "Available"}
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <MintButton soldOut={soldOut} />
+                </div>
+
+                {soldOut && (
+                  <div
+                    className="p-3 rounded-md"
+                    style={{
+                      background: `${theme.mid}22`,
+                      border: `1px solid ${theme.mid}33`,
+                    }}
+                  >
+                    <div
+                      className="font-semibold"
+                      style={{ color: theme.dark }}
+                    >
+                      All NFTs have been minted!
+                    </div>
+                    <div className="text-sm mt-1" style={{ color: theme.mid }}>
+                      Thank you to everyone who minted.
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Minted addresses section */}
+              {mintedAddresses.length > 0 && (
+                <div className="mt-6">
+                  <h4
+                    className="text-lg font-semibold"
+                    style={{ color: theme.dark }}
+                  >
+                    Minted Addresses ({mintedAddresses.length})
+                  </h4>
+                  <div className="mt-3 max-h-48 overflow-y-auto space-y-2">
+                    {mintedAddresses.map((address, index) => (
+                      <div
+                        key={`${address}-${index}`}
+                        className="flex items-center justify-between gap-2 p-2 rounded-md"
+                        style={{
+                          background: "#f7fbff",
+                          border: `1px solid ${theme.mid}11`,
+                        }}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className="text-xs font-semibold"
+                            style={{ color: theme.mid }}
+                          >
+                            #{index + 1}
+                          </div>
+                          <div
+                            className="font-mono text-sm break-all"
+                            style={{ color: theme.accent }}
+                          >
+                            {address}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => navigator.clipboard.writeText(address)}
+                          className="text-sm px-3 py-1 rounded-md"
+                          style={{
+                            border: `1px solid ${theme.mid}22`,
+                            color: theme.mid,
+                            background: "transparent",
+                          }}
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -11,7 +11,7 @@ function App() {
       <Header />
       <main>
         <Routes>
-         
+          <Route path="/" element={<Navigate to="/nft-mint" replace />} />
           <Route path="/nft-mint" element={<NftMint />} />
         </Routes>
       </main>

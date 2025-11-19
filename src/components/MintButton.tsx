@@ -49,7 +49,7 @@ export function MintButton({ soldOut = false }: MintButtonProps) {
 
       // Call the mint function
       const result = tx.moveCall({
-        target: `${PACKAGE_ID}::accra::mint`,
+        target: `${PACKAGE_ID}::ccra::mint`,
         arguments: [tx.object(TRACKER), payment],
       });
 
@@ -83,7 +83,7 @@ export function MintButton({ soldOut = false }: MintButtonProps) {
 
                 toast.success("You have successfully minted this NFT!", {
                   description:
-                    "You are now officially a Muslim! Check your wallet "
+                    "You are now officially a Muslim! Check your wallet ",
                 });
               }
 
